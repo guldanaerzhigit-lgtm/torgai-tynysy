@@ -365,3 +365,6 @@
  .tt-footer-main{grid-template-columns:1fr}
  .tt-footer-brand{grid-column:auto}
 }
+
+/* Editable website CMS */
+.cms-text-fields{margin:24px 0;padding:20px;border:1px solid #e5dfd2;border-radius:10px;background:#fbfaf7}.cms-text-fields h3{margin:0 0 6px;color:#082d47}.cms-text-fields>p{margin:0 0 16px;color:#667486;font-size:13px}.cms-text-fields label{display:flex;flex-direction:column;gap:7px;margin:12px 0}.cms-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.cms-actions .admin-submit{flex:1;min-width:150px}
