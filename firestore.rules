@@ -20,8 +20,33 @@ service cloud.firestore {
    allow create,update,delete: if hasRole('archivist');
   }
   match /articles/{articleId} {
+   allow read: if !('status' in resource.data) || resource.data.status != 'draft' || hasRole('editor');
+   allow create,update,delete: if hasRole('editor');
+  }
+  match /articleCategories/{categoryId} {
    allow read: if true;
    allow create,update,delete: if hasRole('editor');
+  }
+  match /comments/{commentId} {
+   allow create: if request.resource.data.keys().hasOnly(['articleId','articleTitle','author','body','status','createdAt'])
+    && request.resource.data.articleId is string
+    && request.resource.data.articleTitle is string
+    && request.resource.data.author is string
+    && request.resource.data.body is string
+    && request.resource.data.body.size() > 0
+    && request.resource.data.body.size() <= 1500
+    && request.resource.data.status == 'pending';
+   allow read: if resource.data.status == 'approved' || hasRole('editor');
+   allow update,delete: if hasRole('editor');
+  }
+  match /articleViews/{viewId} {
+   allow create: if request.resource.data.keys().hasOnly(['articleId','day','visitorId','viewedAt'])
+    && request.resource.data.articleId is string
+    && request.resource.data.day is string
+    && request.resource.data.visitorId is string
+    && request.resource.data.viewedAt is timestamp;
+   allow read: if canSeeStats();
+   allow update,delete: if false;
   }
   match /issueViews/{viewId} {
    allow create: if request.resource.data.keys().hasOnly(['issueId','issueNumber','day','visitorId','viewedAt'])
