@@ -42,3 +42,21 @@ Build output: `dist`
 - `.env`, service-account JSON және құпия кілттерді GitHub-қа жүктемеңіз.
 - Firestore рұқсаттары `firestore.rules` арқылы тексеріледі.
 - Custom Claims тек сенімді Admin SDK ортасынан беріледі.
+
+## Редакциялық портал мүмкіндіктері
+- Жаңалықтарды санаттар бойынша көрсету және редактордың жаңа мақала жариялауы.
+- Мақаланың жеке оқылым көрінісі: `?article=<id>` сілтемесімен ашылады.
+- Газет архивінде жыл және ай бойынша сүзгі, іздеу және PDF ішінен мәтін іздеу.
+- Оқырман пікірлері алдымен `pending` күйінде сақталады; редактор мақұлдағаннан кейін ғана жарияланады.
+- Мақала қаралымдары `articleViews` коллекциясында есептеледі.
+- Telegram автоматты жариялауы бөлек Cloudflare Worker арқылы іске асады; бот токені браузерде сақталмайды.
+
+### Telegram Worker орнату
+1. `workers/telegram` каталогына өтіп, `npm install` орындаңыз.
+2. Cloudflare аккаунтында `torgai-tynysy-telegram` Worker deploy жасаңыз: `npx wrangler deploy`.
+3. Worker Settings → Variables and Secrets ішінде `TELEGRAM_BOT_TOKEN` және `TELEGRAM_CHANNEL` мәндерін Secret ретінде орнатыңыз.
+4. `wrangler.toml` ішіндегі `ALLOWED_ORIGINS` мәніне сайттың нақты доменін жазыңыз.
+5. Cloudflare Pages environment variables және жергілікті `.env` ішіне `VITE_TELEGRAM_API_URL` ретінде жаңа Worker URL-ін енгізіңіз.
+6. Telegram ботын арнаға әкімші етіп қосыңыз. Содан кейін әкімші панеліндегі Telegram бөлімінде арнаны және автоматты жариялауды қосыңыз.
+
+Ескерту: Telegram автоматты жариялауы Worker бөлек deploy жасалып, Secrets орнатылғаннан кейін ғана жұмыс істейді. Firestore-ға бот токенін енгізбеңіз.
