@@ -19,3 +19,5 @@ export const auth = app ? getAuth(app) : null;
 export const db = app ? getFirestore(app) : null;
 const workerUrl = import.meta.env.VITE_UPLOAD_API_URL || 'https://torgai-tynysy-files.guldanaerzhigit.workers.dev';
 export const uploadApi = workerUrl.endsWith('/') ? workerUrl.slice(0, -1) : workerUrl;
+
+export const telegramApi = (import.meta.env.VITE_TELEGRAM_API_URL || '').replace(/\/$/, '');
