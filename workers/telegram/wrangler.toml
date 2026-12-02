@@ -1,0 +1,7 @@
+name = "torgai-tynysy-telegram"
+main = "index.js"
+compatibility_date = "2026-12-02"
+
+[vars]
+FIREBASE_PROJECT_ID = "torgai-tynysy"
+ALLOWED_ORIGINS = "https://torgai-tynysy.pages.dev"
