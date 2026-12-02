@@ -39,6 +39,27 @@ service cloud.firestore {
    allow read: if resource.data.status == 'approved' || hasRole('editor');
    allow update,delete: if hasRole('editor');
   }
+  match /readerSubmissions/{submissionId} {
+   allow create: if request.resource.data.keys().hasOnly(['name','contact','body','status','createdAt'])
+    && request.resource.data.name is string && request.resource.data.name.size()>0 && request.resource.data.name.size()<=80
+    && request.resource.data.contact is string && request.resource.data.contact.size()<=120
+    && request.resource.data.body is string && request.resource.data.body.size()>=10 && request.resource.data.body.size()<=3000
+    && request.resource.data.status=='pending';
+   allow read,update,delete: if hasRole('editor');
+  }
+  match /polls/{pollId} {
+   allow read: if true;
+   allow create,update,delete: if hasRole('editor');
+  }
+  match /pollVotes/{voteId} {
+   allow create: if request.resource.data.keys().hasOnly(['pollId','option','readerId','createdAt'])
+    && request.resource.data.pollId is string
+    && request.resource.data.option is string
+    && request.resource.data.readerId is string
+    && request.resource.data.createdAt is timestamp;
+   allow read: if canSeeStats();
+   allow update,delete: if false;
+  }
   match /articleViews/{viewId} {
    allow create: if request.resource.data.keys().hasOnly(['articleId','day','visitorId','viewedAt'])
     && request.resource.data.articleId is string
