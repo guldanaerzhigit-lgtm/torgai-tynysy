@@ -11,10 +11,9 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-# OpenAI training crawler — separately controlled from search visibility.
+# OpenAI training crawler — search visibility is allowed separately.
 User-agent: GPTBot
-Disallow: /admin
-Disallow: /admin/
+Disallow: /
 
 User-agent: ClaudeBot
 Allow: /
