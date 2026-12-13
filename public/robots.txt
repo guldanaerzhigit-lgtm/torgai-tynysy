@@ -1,0 +1,33 @@
+# Торғай тынысы — public content is crawlable.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/private/
+
+# OpenAI search crawler (ChatGPT search)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# OpenAI training crawler — search visibility is allowed separately.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+Sitemap: https://torgaitynysy.kz/sitemap.xml
